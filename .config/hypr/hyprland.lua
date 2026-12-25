@@ -341,9 +341,9 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 
 -- Requires playerctl
 
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Right", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Left", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Space", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Right", hl.dsp.exec_cmd("playerctl -p tauon next"), { locked = true })
+hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Left", hl.dsp.exec_cmd("playerctl -p tauon previous"), { locked = true })
+hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Space", hl.dsp.exec_cmd("playerctl -p tauon play-pause"), { locked = true })
 
 --#############################
 --## WINDOWS AND WORKSPACES ###
