@@ -344,6 +344,8 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Right", hl.dsp.exec_cmd("playerctl -p tauon next"), { locked = true })
 hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Left", hl.dsp.exec_cmd("playerctl -p tauon previous"), { locked = true })
 hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Space", hl.dsp.exec_cmd("playerctl -p tauon play-pause"), { locked = true })
+hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Up", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05+"), { locked = true })
+hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Down", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05-"), { locked = true })
 
 --#############################
 --## WINDOWS AND WORKSPACES ###
