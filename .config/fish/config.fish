@@ -28,3 +28,5 @@ end
 
 # Created by `pipx` on 2026-02-05 16:20:34
 set PATH $PATH $HOME/.local/bin
+zoxide init fish | source
+starship init fish | source
