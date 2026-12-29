@@ -1,0 +1,41 @@
+palette = "everforest"
+
+[palettes.everforest]
+fg = "#d3c6aa"
+red = "#e67e80"
+orange = "#e69875"
+yellow = "#dbbc7f"
+green = "#a7c080"
+aqua = "#83c092"
+blue = "#7fbbb3"
+purple = "#d699b6"
+grey = "#859289"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+style = "bold aqua"
+truncation_length = 3
+
+[git_branch]
+style = "bold purple"
+
+[git_status]
+style = "bold orange"
+
+[cmd_duration]
+style = "yellow"
+
+[nodejs]
+style = "bold green"
+
+[python]
+style = "bold yellow"
+
+[rust]
+style = "bold orange"
+
+[package]
+style = "bold blue"
