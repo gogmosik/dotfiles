@@ -1,0 +1,14 @@
+brave-origin-bin
+coolercontrol-bin
+csakura
+cyberchef-web
+llama-swap-bin
+playit-bin
+soundux
+tartube
+tg-ws-proxy-cli
+throne-bin
+trashy
+vesktop-bin
+yay
+youtube-dl

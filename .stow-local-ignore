@@ -1,4 +1,5 @@
-.git
-.gitignore
-READDME.md
-
+\.git
+\.gitignore
+README\.md
+pkglist\.txt
+aurlist\.txt
