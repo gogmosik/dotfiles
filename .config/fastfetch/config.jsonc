@@ -257,7 +257,7 @@
 //    },
     {
       "type": "disk",
-      "format": "490 GiB",
+      "format": "{size-total}",
       "keyIcon": "",
       "showRegular": true,
       "showExternal": true,
