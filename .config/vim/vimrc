@@ -15,11 +15,11 @@ Plug 'preservim/nerdtree'
 call plug#end()
 
 "everforest
-colorscheme everforest
 set background=dark
 let g:everforest_background = 'medium'
 let g:everforest_better_performance = 1
 let g:everforest_enable_italic = 1
 let g:everforest_disable_italic_comment = 0
+colorscheme everforest
 
 "nerdTree

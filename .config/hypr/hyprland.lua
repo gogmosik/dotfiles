@@ -255,97 +255,64 @@ hl.config({
 
 local mainMod = "SUPER"
 
--- Sets "Windows" key as main modifier
--- Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
+-- Apps
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("AyuGram"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("missioncenter"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + CONTROL + R", hl.dsp.exec_cmd(waybar))
 
-hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd("alacritty"))
-hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
-hl.bind(mainMod .. " + " .. "V", hl.dsp.window.float())
-hl.bind(mainMod .. " + " .. "TAB", hl.dsp.exec_cmd("rofi -show drun"))
+-- Screenshots, clipboard
+hl.bind(mainMod .. " + SHIFT + CONTROL + S", hl.dsp.exec_cmd("pkill hyprpicker"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-only"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("hyprshot -z -m output --clipboard-only"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
---bind = $mainMod, P, pseudo, # dwindle
+-- Windows
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float())
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
---bind = $mainMod, J, togglesplit, # dwindle
+-- Opacity
+hl.bind(mainMod .. " + T", function()
+    hl.config({ decoration = { active_opacity = 1.0, inactive_opacity = 1.0 } })
+end)
+hl.bind(mainMod .. " + SHIFT + T", function()
+    hl.config({ decoration = { active_opacity = 0.92, inactive_opacity = 0.8 } })
+end)
 
-hl.bind("SUPER + SHIFT + CONTROL" .. " + " .. "S", hl.dsp.exec_cmd("pkill hyprpicker"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "S", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-only"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "D", hl.dsp.exec_cmd("hyprshot -z -m output --clipboard-only"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "A", hl.dsp.exec_cmd("AyuGram"))
-hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
-hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("hyprctl --batch \"keyword decoration:active_opacity 1.0; keyword decoration:inactive_opacity 1.0\""))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "T", hl.dsp.exec_cmd("hyprctl --batch \"keyword decoration:active_opacity 0.92; keyword decoration:inactive_opacity 0.8\""))
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "R", hl.dsp.exec_cmd("~/.config/hypr/waybar/launch.sh"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "W", hl.dsp.exec_cmd("missioncenter"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "L", hl.dsp.exec_cmd("hyprlock"))
+-- Focus and swap
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+    hl.bind(mainMod .. " + " .. dir, hl.dsp.focus({ direction = dir }))
+    hl.bind(mainMod .. " + SHIFT + " .. dir, hl.dsp.window.swap({ direction = dir }))
+end
 
--- Move focus with mainMod + arrow keys
+-- Workspaces 1-10 (key 0 = 10)
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
 
-hl.bind(mainMod .. " + " .. "left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + " .. "right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + " .. "up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + " .. "down", hl.dsp.focus({ direction = "down" }))
+-- Mouse
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Move windows
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "left", hl.dsp.window.swap({ direction = "left" }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "right", hl.dsp.window.swap({ direction = "right" }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "up", hl.dsp.window.swap({ direction = "up" }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "down", hl.dsp.window.swap({ direction = "down" }))
-
--- Switch workspaces with mainMod + [0-9]
-
-hl.bind(mainMod .. " + " .. 1, hl.dsp.focus({ workspace = 1 }))
-hl.bind(mainMod .. " + " .. 2, hl.dsp.focus({ workspace = 2 }))
-hl.bind(mainMod .. " + " .. 3, hl.dsp.focus({ workspace = 3 }))
-hl.bind(mainMod .. " + " .. 4, hl.dsp.focus({ workspace = 4 }))
-hl.bind(mainMod .. " + " .. 5, hl.dsp.focus({ workspace = 5 }))
-hl.bind(mainMod .. " + " .. 6, hl.dsp.focus({ workspace = 6 }))
-hl.bind(mainMod .. " + " .. 7, hl.dsp.focus({ workspace = 7 }))
-hl.bind(mainMod .. " + " .. 8, hl.dsp.focus({ workspace = 8 }))
-hl.bind(mainMod .. " + " .. 9, hl.dsp.focus({ workspace = 9 }))
-hl.bind(mainMod .. " + " .. 0, hl.dsp.focus({ workspace = 10 }))
-
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 1, hl.dsp.window.move({ workspace = 1 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 2, hl.dsp.window.move({ workspace = 2 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 3, hl.dsp.window.move({ workspace = 3 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 4, hl.dsp.window.move({ workspace = 4 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 5, hl.dsp.window.move({ workspace = 5 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 6, hl.dsp.window.move({ workspace = 6 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 7, hl.dsp.window.move({ workspace = 7 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 8, hl.dsp.window.move({ workspace = 8 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 9, hl.dsp.window.move({ workspace = 9 }))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 0, hl.dsp.window.move({ workspace = 10 }))
-
--- Example special workspace (scratchpad)
--- bind = $mainMod, S, togglespecialworkspace, magic
--- bind = $mainMod SHIFT, S, movetoworkspace, special:magic
--- Scroll through existing workspaces with mainMod + scroll
-
-hl.bind(mainMod .. " + " .. "mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + " .. "mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-
--- Move/resize windows with mainMod + LMB/RMB and dragging
-
-hl.bind(mainMod .. " + " .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Laptop multimedia keys for volume and LCD brightness
-
+-- Volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
--- Requires playerctl
-
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Right", hl.dsp.exec_cmd("playerctl -p tauon next"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Left", hl.dsp.exec_cmd("playerctl -p tauon previous"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Space", hl.dsp.exec_cmd("playerctl -p tauon play-pause"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Up", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05+"), { locked = true })
-hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Down", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05-"), { locked = true })
+-- Player (tauon)
+hl.bind(mainMod .. " + CONTROL + Right", hl.dsp.exec_cmd("playerctl -p tauon next"), { locked = true })
+hl.bind(mainMod .. " + CONTROL + Left", hl.dsp.exec_cmd("playerctl -p tauon previous"), { locked = true })
+hl.bind(mainMod .. " + CONTROL + Space", hl.dsp.exec_cmd("playerctl -p tauon play-pause"), { locked = true })
+hl.bind(mainMod .. " + CONTROL + Up", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05+"), { locked = true })
+hl.bind(mainMod .. " + CONTROL + Down", hl.dsp.exec_cmd("playerctl -p tauon volume 0.05-"), { locked = true })
 
 --#############################
 --## WINDOWS AND WORKSPACES ###
@@ -359,11 +326,9 @@ hl.bind(mainMod .. " + " .. "CONTROL" .. " + " .. "Down", hl.dsp.exec_cmd("playe
 --#windowrule = suppressevent maximize, class:.*
 
 hl.window_rule({
-    name  = "opacity_1",
-    match = {
-        class = "fullscreen 1",
-    },
-    opacity = 1,
+    name = "opaque_fullscreen",
+    match = { fullscreen = true },
+    opacity = "1.0 override 1.0 override",
 })
 
 --#windowrule = opacity 0.88, class:

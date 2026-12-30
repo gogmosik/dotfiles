@@ -1,5 +1,6 @@
 if status is-interactive
-    # Commands to run in interactive sessions can go here
+    fastfetch
+    echo
 end
 
 alias ls="lsd"
@@ -9,8 +10,6 @@ alias v="vim"
 
 set -g fish_color_user green
 set fish_greeting ""
-fastfetch
-echo
 
 set -gx EDITOR vim
 set -gx LLAMA_CACHE $HOME/models
