@@ -3,8 +3,7 @@
         "disable-scroll": false,
         "all-outputs": true,
         "format": "{id}"
-        }
-    },
+        },
 
     "custom/cpu-temp": {
         "format": "{}°C",

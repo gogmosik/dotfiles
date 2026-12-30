@@ -38,15 +38,8 @@ hl.monitor({
 -- Set programs that you use
 
 local terminal = "alacritty"
-local fileManager = "dolphin"
 local menu = "rofi -show drun"
-local cursor = "hyprctl setcursor Simp1e-Dark 20"
-local audio = "systemctl --user restart pipewire wireplumber pipewire-pulse"
-local clip1 = "wl-paste --type text --watch cliphist store"
-local clip2 = "wl-paste --type image --watch cliphist store"
 local waybar = "~/.config/hypr/waybar/launch.sh"
-local micro = "~/.config/hypr/micro.sh"
-local wallpaper = "awww img ~/Pictures/Wallpaper/3.png"
 
 --################
 --## AUTOSTART ###
@@ -145,36 +138,35 @@ hl.config({
 
 -- https://wiki.hypr.land/Configuring/Variables/#animations
 
-hl.config({
-    animations = {
-        enabled = true,
-        
-        hl.curve("easeOutQuint", {type="bezier", points={{0.23, 1}, {0.32, 1}}}),
-        hl.curve("easeInOutCubic", {type="bezier", points={{0.65, 0.05}, {0.36, 1}}}),
-        hl.curve("linear", {type="bezier", points={{0, 0}, {1, 1}}}),
-        hl.curve("almostLinear", {type="bezier", points={{0.5, 0.5}, {0.75, 1}}}),
-        hl.curve("quick", {type="bezier", points={{0.15, 0}, {0.1, 1}}}),
-        hl.curve("easeOut", {type="bezier", points={{0.22, 1}, {0.36, 1}}}),
-        hl.curve("easeIn", {type="bezier", points={{0.36, 0}, {0.66, -0.56}}}),
+hl.config({ animations = { enabled = true } })
 
-        hl.animation({leaf= "global", enabled=true, speed=10, bezier="default"}),
-        hl.animation({leaf= "windows", enabled=true, speed=7, bezier="easeOut", style="slide"}),
-        hl.animation({leaf= "windowsIn", enabled=true, speed=5, bezier="easeOut", style="popin 80%"}),
-        hl.animation({leaf= "windowsOut", enabled=true, speed=6, bezier="easeIn", style="popin 80%"}),
-        hl.animation({leaf= "fadeIn", enabled=true, speed=1.73, bezier="almostLinear"}),
-        hl.animation({leaf= "fadeOut", enabled=true, speed=1.46, bezier="almostLinear"}),
-        hl.animation({leaf= "fade", enabled=true, speed=8, bezier="easeOut"}),
-        hl.animation({leaf= "layers", enabled=true, speed=3.81, bezier="easeOutQuint"}),
-        hl.animation({leaf= "layersIn", enabled=true, speed=4, bezier="easeOutQuint", style="fade"}),
-        hl.animation({leaf= "layersOut", enabled=true, speed=1.5, bezier="linear", style="fade"}),
-        hl.animation({leaf= "fadeLayersIn", enabled=true, speed=1.79, bezier="almostLinear"}),
-        hl.animation({leaf= "fadeLayersOut", enabled=true, speed=1.39, bezier="almostLinear"}),
-        hl.animation({leaf= "workspaces", enabled=true, speed=6, bezier="easeOut", style="slide"}),
-        hl.animation({leaf= "workspacesIn", enabled=true, speed=3, bezier="easeOut", style="slidefade"}),
-        hl.animation({leaf= "workspacesOut", enabled=true, speed=2, bezier="easeIn", style="slidefade"}),
-        hl.animation({leaf= "zoomFactor", enabled=true, speed=7, bezier="quick"}),
-    },
-})
+hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
+hl.curve("linear",       { type = "bezier", points = { {0, 0}, {1, 1} } })
+hl.curve("almostLinear", { type = "bezier", points = { {0.5, 0.5}, {0.75, 1} } })
+hl.curve("quick",        { type = "bezier", points = { {0.15, 0}, {0.1, 1} } })
+hl.curve("easeOut",      { type = "bezier", points = { {0.22, 1}, {0.36, 1} } })
+hl.curve("easeIn",       { type = "bezier", points = { {0.36, 0}, {0.66, -0.56} } })
+
+local function anim(leaf, speed, bezier, style)
+    hl.animation({ leaf = leaf, enabled = true, speed = speed, bezier = bezier, style = style })
+end
+
+anim("global", 10, "default")
+anim("windows", 7, "easeOut", "slide")
+anim("windowsIn", 5, "easeOut", "popin 80%")
+anim("windowsOut", 6, "easeIn", "popin 80%")
+anim("fadeIn", 1.73, "almostLinear")
+anim("fadeOut", 1.46, "almostLinear")
+anim("fade", 8, "easeOut")
+anim("layers", 3.81, "easeOutQuint")
+anim("layersIn", 4, "easeOutQuint", "fade")
+anim("layersOut", 1.5, "linear", "fade")
+anim("fadeLayersIn", 1.79, "almostLinear")
+anim("fadeLayersOut", 1.39, "almostLinear")
+anim("workspaces", 6, "easeOut", "slide")
+anim("workspacesIn", 3, "easeOut", "slidefade")
+anim("workspacesOut", 2, "easeIn", "slidefade")
+anim("zoomFactor", 7, "quick")
 
 -- Ref https://wiki.hypr.land/Configuring/Workspace-Rules/
 
@@ -302,8 +294,8 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Volume
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeationg = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true})
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
@@ -337,8 +329,18 @@ hl.window_rule({
 --#windowrule = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
 
 -- Autostart
+
 hl.on("hyprland.start", function()
-    hl.exec_cmd("mako & ~/.config/hypr/waybar/launch.sh & hyprctl setcursor Simp1e-Dark 20 & systemctl --user restart pipewire wireplumber pipewire-pulse & awww-daemon & wl-paste --type text --watch cliphist store & wl-paste --type image --watch cliphist store & ~/.config/hypr/micro.sh & awww img ~/Pictures/Wallpaper/3.png & hypridle")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Hyprland")
+
+    hl.exec_cmd("mako")
+    hl.exec_cmd(waybar)
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("hyprctl setcursor Simp1e-Dark 20")
+    hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("sleep 1; awww img ~/Pictures/Wallpaper/3.png")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("~/.config/hypr/micro.sh")
 end)
