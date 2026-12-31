@@ -1,6 +1,5 @@
 if status is-interactive
     fastfetch
-    echo
 end
 
 alias ls="lsd"

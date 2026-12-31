@@ -1,7 +1,8 @@
 {
-  "logo": { "type": "builtin", "source": "arch2", "padding": { "top": 0, "left": 2 } },  
+  "logo": { "type": "file", "source": "~/.config/fastfetch/arch.txt", "color": { "1": "green" }, "padding": { "top": 1, "right": 2, "left":1 } },
   "display": { "separator": "  ⟷  " },
   "modules": [
+      "break",
     { "type": "os", "key": "\uf17c DISTRO", "keyColor": "yellow" },
     { "type": "kernel", "key": "├─ \uf013", "keyColor": "yellow" },
     { "type": "packages", "key": "├─ \uf1b2", "keyColor": "yellow" },
@@ -12,13 +13,11 @@
     { "type": "wm", "key": "\uf2d2 DE/WM", "keyColor": "blue" },
     { "type": "theme", "key": "├─ \uf1fc", "keyColor": "blue" },
     { "type": "icons", "key": "├─ \uf03e", "keyColor": "blue" },
-    { "type": "cursor", "key": "├─ \uf245", "keyColor": "blue" },
     { "type": "terminal", "key": "└─ \uf108", "keyColor": "blue" },
 
     { "type": "host", "key": "\uf109 SYSTEM", "keyColor": "green" },
     { "type": "cpu", "key": "├─ \uf2db", "keyColor": "green" },
     { "type": "gpu", "key": "├─ \uf1b3", "keyColor": "green" },
-    { "type": "display", "key": "├─ \uf108", "keyColor": "green" },
     { "type": "memory", "key": "├─ \uf1c0", "keyColor": "green" },
     { "type": "disk", "key": "├─ \uf0a0", "keyColor": "green", "folders": "/" },
     { "type": "uptime", "key": "└─ \uf017", "keyColor": "green" }
